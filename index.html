@@ -1,0 +1,149 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파일명 일괄 수정 - 무료, 업로드 없음 | Rename Tools</title><meta name="description" content="여러 파일 이름을 접두어와 번호로 한 번에 바꿔요. 예: 한국_1, 한국_2. 모든 파일 종류·ZIP 가능, 서버 업로드 없이 브라우저에서 처리, 제한 없음, 가입 없음.">
+<meta property="og:title" content="Batch Rename Files - Free, No Upload | Rename Tools"><meta property="og:description" content="여러 파일 이름을 접두어와 번호로 한 번에 바꿔요. 예: 한국_1, 한국_2."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div class="nav"><a class="logo" href="index.html">Rename<b>Tools</b></a><nav class="links"><a href="#tool" class="active" data-ko="파일명 일괄 수정" data-en="Batch Rename"></a><a href="#how" data-ko="사용 방법" data-en="How to use"></a><a href="#faq" data-ko="자주 묻는 질문" data-en="FAQ"></a></nav><button class="lang" id="langBtn">EN</button></div></header><main id="tool"><section class="hero"><span class="badge" data-ko="업로드 없음 · 제한 없음 · 가입 없음" data-en="No upload · No limits · No sign-up"></span>
+<h1>🏷️ <span data-ko="파일명 일괄 수정" data-en="Batch Rename Files"></span></h1><p class="sub" data-ko="이름이 제각각인 파일 10개를 넣고 접두어에 한국을 적으면 한국_1부터 한국_10까지 한 번에 바꿔요. 확장자는 그대로 유지돼요." data-en="Drop 10 files with messy names, type a prefix, and get Korea_1 to Korea_10 in one go. Extensions are kept as-is."></p></section>
+<div class="drop" id="drop"><div class="icon">📂</div><strong data-ko="파일을 끌어다 놓거나 눌러서 선택" data-en="Drop files here or tap to choose"></strong>
+<span data-ko="모든 파일 종류 가능 · ZIP 그대로 가능 · 여러 개 일괄 처리 · Ctrl+V 붙여넣기" data-en="Any file type welcome · ZIP archives too · batch processing · paste with Ctrl+V"></span>
+<input type="file" id="fileInput" hidden multiple></div>
+<section class="panel"><h2 data-ko="이름 규칙" data-en="Naming rule"></h2>
+<div class="radioRow">
+<label><input type="radio" name="mode" value="number" checked> <span data-ko="번호로 새로 이름 짓기" data-en="New name with numbers"></span></label>
+<label><input type="radio" name="mode" value="keep"> <span data-ko="원본 이름 유지하고 다듬기" data-en="Keep original name, tidy it"></span></label>
+</div>
+<div class="row">
+<div><label data-ko="접두어" data-en="Prefix"></label><input id="prefix" class="opt" type="text" data-ph-ko="예: 한국" data-ph-en="e.g. Korea" placeholder="예: 한국"></div>
+<div><label data-ko="접미어" data-en="Suffix"></label><input id="suffix" class="opt" type="text" data-ph-ko="예: 보고서 (비워도 돼요)" data-ph-en="e.g. report (optional)" placeholder="예: 보고서 (비워도 돼요)"></div>
+</div>
+<div class="row">
+<div><label data-ko="구분자" data-en="Separator"></label><select id="separator" class="opt">
+<option value="_" selected>_ (언더바)</option><option value="-">- (하이픈)</option><option value="" data-ko="없음" data-en="None"></option>
+</select></div>
+<div><label data-ko="번호 자릿수" data-en="Number digits"></label><select id="digits" class="opt">
+<option value="1" selected>1 (1, 2, 3)</option><option value="2">2 (01, 02, 03)</option><option value="3">3 (001, 002, 003)</option><option value="4">4 (0001, 0002)</option>
+</select></div>
+</div>
+<div class="row">
+<div><label data-ko="시작 번호" data-en="Start number"></label><input id="start" class="opt" type="number" value="1" min="0" step="1"></div>
+<div><label data-ko="대소문자" data-en="Letter case"></label><select id="caseMode" class="opt">
+<option value="none" selected data-ko="그대로" data-en="Keep as-is"></option><option value="lower" data-ko="소문자로" data-en="lowercase"></option><option value="upper" data-ko="대문자로" data-en="UPPERCASE"></option><option value="title" data-ko="단어 첫 글자만 대문자" data-en="Capitalize Each Word"></option>
+</select></div>
+</div>
+<div class="row">
+<div><label data-ko="찾기" data-en="Find"></label><input id="find" class="opt" type="text" data-ph-ko="바꿀 글자 (비워도 돼요)" data-ph-en="Text to replace (optional)" placeholder="바꿀 글자 (비워도 돼요)"></div>
+<div><label data-ko="바꾸기" data-en="Replace with"></label><input id="replace" class="opt" type="text" data-ph-ko="새 글자" data-ph-en="New text" placeholder="새 글자"></div>
+</div>
+<label class="check"><input type="checkbox" id="addNumber" class="opt" disabled> <span data-ko="원본 이름 뒤에 번호도 붙이기" data-en="Also append numbers after the original name"></span></label>
+<p class="hint" data-ko="번호 모드: 접두어_번호_접미어 순서로 만들고 찾기/바꾸기와 대소문자를 적용해요. 원본 유지 모드: 원본 이름에 찾기/바꾸기와 대소문자를 적용한 뒤 접두어·접미어를 붙여요. 확장자는 바뀌지 않아요." data-en="Number mode builds prefix_number_suffix, then applies find/replace and case. Keep mode applies find/replace and case to the original name, then adds prefix/suffix. Extensions never change."></p>
+</section>
+<section class="panel"><h2 data-ko="미리보기" data-en="Preview"></h2>
+<div class="btnrow">
+<button class="btn secondary" id="sortBtn" type="button" data-ko="이름순 정렬" data-en="Sort by name"></button>
+<button class="btn secondary" id="clearBtn" type="button" data-ko="전부 지우기" data-en="Clear all"></button>
+</div>
+<p class="hint" id="emptyHint" data-ko="파일을 올리면 바뀌기 전/후 이름이 여기에 보여요. 순서를 끌어서 바꾸면 번호도 따라 바뀌어요. 휴대폰에서는 ▲▼ 버튼을 쓰세요." data-en="Add files to see before/after names here. Drag to reorder and numbers follow. On phones, use the ▲▼ buttons."></p>
+<ul class="files renameList" id="previewList"></ul>
+<p class="hint" id="dupHint" hidden></p>
+<label class="check"><input type="checkbox" id="alwaysZip" checked> <span data-ko="ZIP으로 다운로드" data-en="Download as ZIP"></span></label>
+<button class="btn" id="runBtn" disabled data-ko="이름 바꿔서 다운로드" data-en="Rename & download"></button><div class="status" id="status"></div></section>
+<div class="trust">
+<div><b>🔒 <span data-ko="업로드 없음" data-en="No upload"></span></b><span data-ko="문서·사진이 서버로 가지 않아요." data-en="Documents and photos never leave your device."></span></div>
+<div><b>♾️ <span data-ko="제한 없음" data-en="No limits"></span></b><span data-ko="개수 제한, 워터마크, 가입 벽이 없어요." data-en="No file caps, watermarks or sign-up walls."></span></div>
+<div><b>📦 <span data-ko="ZIP 일괄 처리" data-en="ZIP batch"></span></b><span data-ko="ZIP 그대로 올리고 결과도 ZIP으로 받아요." data-en="Upload a ZIP, get results back as a ZIP."></span></div>
+<div><b>📱 <span data-ko="모바일 최적화" data-en="Mobile-first"></span></b><span data-ko="휴대폰에서도 깨끗하고 빠르게 동작해요." data-en="Clean and fast on phones too."></span></div>
+</div>
+<section class="guide" id="how"><h2 data-ko="사용 방법" data-en="How to use"></h2><ol>
+<li data-ko="파일을 올리세요. 문서·사진 등 모든 종류가 되고, ZIP 파일 그대로 올려도 안의 파일이 자동으로 풀려요." data-en="Add files of any type. ZIP archives are unpacked automatically in your browser."></li>
+<li data-ko="접두어·시작 번호·자릿수·구분자를 정하세요. 예: 접두어 한국, 시작 1, 자릿수 1이면 한국_1, 한국_2… 순서가 마음에 안 들면 미리보기에서 끌어다 바꾸세요." data-en="Set prefix, start number, digits and separator. Prefix Korea, start 1, 1 digit gives Korea_1, Korea_2… Drag rows in the preview to reorder."></li>
+<li data-ko="미리보기에서 전/후 이름을 확인하고 다운로드하세요. 결과는 ZIP으로 받아요." data-en="Check before/after names in the preview, then download. Results come as one ZIP."></li></ol>
+<h2 id="faq" data-ko="자주 묻는 질문" data-en="FAQ"></h2>
+<details><summary data-ko="확장자도 바뀌나요?" data-en="Do extensions change?"></summary><p data-ko="아니요. .pdf, .jpg 같은 확장자는 원래 그대로 유지되고 이름 부분만 바뀌어요." data-en="No. Extensions like .pdf and .jpg stay exactly as they were; only the name part changes."></p></details>
+<details><summary data-ko="이름이 겹치면 어떻게 되나요?" data-en="What if names collide?"></summary><p data-ko="겹치는 이름 뒤에 -2, -3을 자동으로 붙여서 파일이 덮어써지지 않게 해요. 미리보기에서 최종 이름을 확인할 수 있어요." data-en="Duplicates automatically get -2, -3 suffixes so nothing is overwritten. The preview shows the final names."></p></details>
+<details><summary data-ko="ZIP 파일 자체의 이름을 바꾸고 싶어요." data-en="I want to rename the ZIP file itself."></summary><p data-ko="ZIP을 올리면 안의 파일이 풀려서 처리돼요. ZIP 자체를 바꾸려면 다운로드한 renamed.zip 파일명을 직접 바꿔 주세요." data-en="Uploading a ZIP unpacks its contents for renaming. To rename a ZIP itself, rename the downloaded renamed.zip file directly."></p></details>
+<details><summary data-ko="파일이 서버로 올라가나요?" data-en="Are my files uploaded?"></summary><p data-ko="아니요. 모든 처리는 브라우저 안에서만 이뤄지고 파일은 기기 밖으로 나가지 않아요." data-en="No. Everything runs locally in your browser; files never leave your device."></p></details>
+<details><summary data-ko="무료 제한이 있나요?" data-en="Are there free limits?"></summary><p data-ko="개수·용량 제한이 없어요. 가입도 필요 없어요." data-en="No file-count or size limits. No sign-up either."></p></details>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script src="assets/app.js"></script><script>
+let files=[],dragIndex=null;
+function opts(){
+  return {mode:document.querySelector('input[name=mode]:checked').value,
+    prefix:$('#prefix').value,suffix:$('#suffix').value,separator:$('#separator').value,
+    start:$('#start').value,digits:$('#digits').value,find:$('#find').value,replace:$('#replace').value,
+    caseMode:$('#caseMode').value,addNumber:$('#addNumber').checked};
+}
+function render(){
+  const o=opts();
+  const names=buildRenamedNames(files.map(f=>f.name),o);
+  const raw=buildRenamedNames(files.map(f=>f.name),Object.assign({},o,{dedupe:false}));
+  const ul=$('#previewList');ul.innerHTML='';
+  files.forEach((f,i)=>{
+    const li=document.createElement('li');li.draggable=true;
+    const handle=document.createElement('span');handle.className='handle';handle.textContent='☰';
+    const namesEl=document.createElement('span');namesEl.className='names';
+    const oldEl=document.createElement('span');oldEl.className='old';oldEl.textContent=f.name;
+    const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='→';
+    const newEl=document.createElement('span');newEl.className='new';newEl.textContent=names[i];
+    namesEl.append(oldEl,arrow,newEl);
+    const size=document.createElement('span');size.className='size';size.textContent=fmt(f.size);
+    const btns=document.createElement('span');btns.className='rowBtns';
+    const up=document.createElement('button');up.type='button';up.textContent='▲';up.disabled=i===0;
+    up.setAttribute('aria-label',T('위로','Move up'));
+    up.onclick=()=>{files.splice(i-1,0,files.splice(i,1)[0]);render()};
+    const down=document.createElement('button');down.type='button';down.textContent='▼';down.disabled=i===files.length-1;
+    down.setAttribute('aria-label',T('아래로','Move down'));
+    down.onclick=()=>{files.splice(i+1,0,files.splice(i,1)[0]);render()};
+    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='✕';
+    del.setAttribute('aria-label',T('삭제','Remove'));
+    del.onclick=()=>{files.splice(i,1);render()};
+    btns.append(up,down,del);
+    li.append(handle,namesEl,size,btns);
+    li.addEventListener('dragstart',()=>{dragIndex=i;li.classList.add('dragging')});
+    li.addEventListener('dragend',()=>{dragIndex=null;li.classList.remove('dragging')});
+    li.addEventListener('dragover',e=>{e.preventDefault();li.classList.add('over')});
+    li.addEventListener('dragleave',()=>li.classList.remove('over'));
+    li.addEventListener('drop',e=>{e.preventDefault();li.classList.remove('over');
+      if(dragIndex===null||dragIndex===i)return;
+      files.splice(i,0,files.splice(dragIndex,1)[0]);dragIndex=null;render()});
+    ul.appendChild(li);
+  });
+  $('#emptyHint').hidden=files.length>0;
+  $('#runBtn').disabled=!files.length;
+  const dup=names.some((n,i)=>n!==raw[i]);
+  const hint=$('#dupHint');hint.hidden=!dup;
+  if(dup)hint.textContent=T('겹치는 이름이 있어 뒤에 -2, -3을 붙였어요.','Some names collided, so -2, -3 suffixes were added.');
+}
+async function addFiles(list){
+  try{setStatus(T('파일 읽는 중…','Reading files…'));
+    const expanded=await expandFiles([...list]);
+    if(!expanded.length){setStatus(T('사용할 수 있는 파일이 없어요. 파일이나 ZIP을 올려주세요.','No usable files. Please add files or a ZIP.'),'err');return}
+    files=files.concat(expanded);render();
+    setStatus(T(files.length+'개 파일 준비됐어요. 서버로 전송되지 않아요.',files.length+' file(s) ready. Nothing is uploaded.'),'ok');
+  }catch(e){setStatus(T('파일을 읽지 못했어요: ','Could not read file: ')+e.message,'err')}
+}
+const drop=$('#drop'),input=$('#fileInput');
+drop.onclick=e=>{if(e.target!==input)input.click()};
+input.onchange=()=>{addFiles(input.files);input.value=''};
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+document.addEventListener('paste',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.clipboardData&&e.clipboardData.files.length)addFiles(e.clipboardData.files)});
+$$('.opt').forEach(el=>{el.addEventListener('input',render);el.addEventListener('change',render)});
+$$('input[name=mode]').forEach(el=>el.addEventListener('change',()=>{
+  $('#addNumber').disabled=document.querySelector('input[name=mode]:checked').value!=='keep';render()}));
+$('#sortBtn').onclick=()=>{files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
+$('#clearBtn').onclick=()=>{files=[];render();setStatus('')};
+document.addEventListener('langchange',render);
+$('#runBtn').onclick=()=>busy(async()=>{
+  const names=buildRenamedNames(files.map(f=>f.name),opts());
+  if(!$('#alwaysZip').checked&&files.length===1){download(files[0],names[0]);return}
+  const zip=new JSZip();
+  for(let i=0;i<files.length;i++)zip.file(names[i],new Uint8Array(await files[i].arrayBuffer()));
+  const bytes=await zip.generateAsync({type:'uint8array',compression:'STORE'});
+  download(new Blob([bytes],{type:'application/zip'}),'renamed.zip');
+});
+render();
+</script><footer><div><b>Rename Tools</b> · <span data-ko="모든 처리는 브라우저 안에서만 이뤄져요. 파일이 서버로 전송되지 않습니다." data-en="All processing happens in your browser. Files are never uploaded."></span><br>© 2026 Rename Tools</div></footer>
+</body></html>
